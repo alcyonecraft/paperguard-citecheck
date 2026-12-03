@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "PaperGuard / CiteCheck — Academic Retraction & Citation Verifier",
+  "version": "0.1.0",
+  "description": "Minimal-DOM academic companion: verify DOIs & retractions on PubMed, arXiv, Google Scholar, inspect GEO sample counts, and batch-audit BibTeX.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://api.crossref.org/*",
+    "https://api.openalex.org/*",
+    "https://www.ebi.ac.uk/europepmc/*",
+    "https://eutils.ncbi.nlm.nih.gov/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "PaperGuard / CiteCheck",
+    "default_popup": "src/popup.html"
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://pubmed.ncbi.nlm.nih.gov/*",
+        "https://arxiv.org/abs/*",
+        "https://scholar.google.com/*",
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

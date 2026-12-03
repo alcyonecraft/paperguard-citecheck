@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PaperGuard / CiteCheck Side Panel</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="sp-header">
+    <div>
+      <strong>PaperGuard / CiteCheck</strong>
+      <span class="sp-sub">by Alcyone · Crossref + OpenAlex + GEO</span>
+    </div>
+    <a class="sp-link" href="https://alcyonecraft.github.io/tools.html" target="_blank" rel="noopener">Web Tools</a>
+  </header>
+
+  <nav class="sp-tabs" role="tablist">
+    <button type="button" class="sp-tab is-active" data-tab="current">Current Page</button>
+    <button type="button" class="sp-tab" data-tab="batch">Batch BibTeX</button>
+    <button type="button" class="sp-tab" data-tab="history">History</button>
+  </nav>
+
+  <main class="sp-main">
+    <section id="tab-current" class="sp-panel">
+      <div id="current-card" class="sp-card">
+        <p class="sp-muted">Navigate to any PubMed, arXiv, Google Scholar, or NCBI GEO page to see live verification status here.</p>
+      </div>
+    </section>
+
+    <section id="tab-batch" class="sp-panel" hidden>
+      <label class="sp-label" for="sp-bib-input">Paste BibTeX entries or DOIs (up to 30 per batch)</label>
+      <textarea id="sp-bib-input" class="sp-textarea" placeholder="@article{Key2024, title={...}, doi={10.1016/...}}"></textarea>
+      <div class="sp-btn-row">
+        <button type="button" class="sp-btn sp-btn-primary" id="sp-btn-audit">Run 5-State Audit</button>
+        <button type="button" class="sp-btn" id="sp-btn-sample">Load Sample</button>
+        <button type="button" class="sp-btn" id="sp-btn-export">Copy Markdown</button>
+      </div>
+      <p id="sp-batch-status" class="sp-status"></p>
+      <div id="sp-batch-results" class="sp-list"></div>
+    </section>
+
+    <section id="tab-history" class="sp-panel" hidden>
+      <div class="sp-btn-row" style="margin-bottom: 10px;">
+        <button type="button" class="sp-btn" id="sp-btn-refresh-hist">Refresh</button>
+        <button type="button" class="sp-btn" id="sp-btn-clear-hist">Clear History</button>
+      </div>
+      <div id="sp-history-list" class="sp-list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
